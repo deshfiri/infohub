@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(wsl -e bash -c \"curl -si http://127.0.0.1:8000/ 2>&1 | head -20\")",
+      "PowerShell(wsl -e bash -c \"cd /home/ahsan/projects/infoHub && php artisan migrate:rollback 2>&1\")",
+      "PowerShell(wsl -e bash -c \"rm /home/ahsan/projects/infoHub/database/migrations/2026_06_15_044745_create_clients_table.php && rm -f /home/ahsan/projects/infoHub/app/Models/Client.php /home/ahsan/projects/infoHub/app/Http/Requests/StoreClientRequest.php /home/ahsan/projects/infoHub/app/Http/Requests/UpdateClientRequest.php /home/ahsan/projects/infoHub/app/Imports/ClientsImport.php /home/ahsan/projects/infoHub/app/Http/Controllers/ClientController.php && rm -rf /home/ahsan/projects/infoHub/resources/views/clients && echo done\")",
+      "PowerShell(wsl -e bash -c \"cd /home/ahsan/projects/infoHub && php artisan make:migration create_businesses_table && php artisan make:migration create_business_credentials_table 2>&1\")",
+      "PowerShell(wsl -e bash -c \"cd /home/ahsan/projects/infoHub && php artisan make:model Business && php artisan make:model BusinessCredential 2>&1\")",
+      "PowerShell(wsl -e bash -c \"php -l /home/ahsan/projects/infoHub/app/Http/Controllers/DashboardController.php && php -l /home/ahsan/projects/infoHub/app/Services/TxtGeneratorService.php && php -l /home/ahsan/projects/infoHub/app/Services/ZipGeneratorService.php\")",
+      "PowerShell(wsl -e bash -c \"mkdir -p /home/ahsan/projects/infoHub/resources/views/businesses /home/ahsan/projects/infoHub/resources/views/credentials && echo done\")",
+      "PowerShell(wsl -e bash -c \"cd /home/ahsan/projects/infoHub && php artisan migrate:status 2>&1\")",
+      "PowerShell(wsl -e bash -c \"cd /home/ahsan/projects/infoHub && php artisan tinker --execute=\\\\\"DB::statement\\('DROP TABLE IF EXISTS business_credentials'\\); DB::statement\\('DROP TABLE IF EXISTS businesses'\\); echo 'dropped';\\\\\" 2>&1\")",
+      "Bash(php artisan *)"
+    ]
+  }
+}
